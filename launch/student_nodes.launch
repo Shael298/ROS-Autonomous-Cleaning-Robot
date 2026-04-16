@@ -1,0 +1,29 @@
+<launch>
+  <arg name="image_topic" default="/camera/image" />
+  <arg name="detections_topic" default="/part4/detections" />
+  <arg name="yolo_cfg" default="/opt/darknet/cfg/yolov4.cfg" />
+  <arg name="yolo_weights" default="/opt/darknet/yolov4.weights" />
+  <arg name="meta_path" default="/opt/darknet/cfg/coco.data" />
+  <arg name="lib_darknet_path" default="/opt/darknet/libdarknet.so" />
+  <arg name="gpu_id" default="0" />
+
+  <node pkg="second_coursework"
+        type="yolo_v4_detector.py"
+        name="yolo_v4_detector"
+        output="screen">
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="detections_topic" value="$(arg detections_topic)" />
+    <param name="yolo_cfg" value="$(arg yolo_cfg)" />
+    <param name="yolo_weights" value="$(arg yolo_weights)" />
+    <param name="meta_path" value="$(arg meta_path)" />
+    <param name="lib_darknet_path" value="$(arg lib_darknet_path)" />
+    <param name="gpu_id" value="$(arg gpu_id)" />
+  </node>
+
+  <node pkg="second_coursework"
+        type="tidy_up_server.py"
+        name="tidy_up_server"
+        output="screen">
+    <param name="detections_topic" value="$(arg detections_topic)" />
+  </node>
+</launch>

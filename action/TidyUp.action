@@ -1,0 +1,7 @@
+string room
+---
+string[] objects
+string[] rooms
+---
+string object
+string room
